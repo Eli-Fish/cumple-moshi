@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Feliz Cumple ❤️</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      font-family: "Segoe UI", sans-serif;
+      overflow: hidden;
+    }
+    .card {
+        background: rgba(255, 255, 255, 0.85); /* Fondo blanco semi-transparente */
+        padding: 40px;
+        border-radius: 20px;
+        box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+        text-align: center;
+        max-width: 550px;
+        min-height: 500px;
+        position: relative;
+        background-image: url("moshis.jpg");
+        background-size: cover;     
+        background-position: center;
+    }
+    .card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.6); /* cambia 0.7 → más o menos transparencia */
+  z-index: 0; /* debajo del contenido */
+  border-radius: 20px; /* para que siga la forma de la tarjeta */
+}
+
+/* El contenido de la tarjeta queda por encima */
+.card h1,
+.card p,
+.card button {
+  position: relative;
+  z-index: 1;
+}
+    h1 {
+      font-size: 2em;
+      color: #e63946;
+      margin-bottom: 10px;
+    }
+    p {
+      font-size: 1.2em;
+      color: #333;
+    }
+    button {
+      margin-top: 20px;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 30px;
+      background: #e63946;
+      color: white;
+      font-size: 1em;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover {
+      background: #ff6b6b;
+      transform: scale(1.05);
+    }
+    .hearts {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: -1;
+    }
+    .heart {
+      position: absolute;
+      color: #e63946;
+      font-size: 20px;
+      animation: float 5s linear infinite;
+    }
+    @keyframes float {
+      from { transform: translateY(100vh) scale(1); opacity: 1; }
+      to { transform: translateY(-10vh) scale(1.5); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>🎉 ¡FELIZ CUMPLE MI MOSHI! 🎉</h1>
+    <p>Hoy celebro tu vida y la suerte de compartirla con vos ❤️</p>
+    <button onclick="window.open('https://www.youtube.com/watch?v=K-fstusWcWg', '_blank')">
+  Mientras que me ames ♫♪
+</button>
+
+<button onclick="window.open('https://www.youtube.com/watch?v=nMb_DoxgOxY', '_blank')">
+  Incondicionalmente ♪♫
+</button>
+
+    <button onclick="mostrarMensaje()">Mensaje para ti ♥</button>
+    <p id="mensajeSecreto" style="display:none; margin-top:20px; font-weight:bold; color:#e63946;">
+      No sabía como empezar a escribir, últimamente pasamos por muchos momentos tristes.
+      pero aunque tenemos muchas cosas en la cabeza, siempre estamos el uno para el otro.
+      Se que muchas veces nos enojamos y siento que no soy lo suficiente para vos, 
+      pero quiero que sepas que sos lo más importante en mi vida y no se como hice o 
+      en que momento tome esta buena decición, pero elegi la mejor persona para compartir
+      todo lo feo y también lo lindo que tiene esta vida.
+      Gracias por ser mi compañero, mi amigo, mi confidente y mi amor. <br>
+      Te amo en todos los lenguajes de programación 💻💘
+    </p>
+  </div>
+  <div class="hearts"></div>
+
+  <script>
+    function mostrarMensaje() {
+      document.getElementById("mensajeSecreto").style.display = "block";
+    }
+
+    function crearCorazones() {
+      const hearts = document.querySelector('.hearts');
+      const heart = document.createElement('div');
+      heart.classList.add('heart');
+      heart.innerHTML = '❤️';
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.fontSize = Math.random() * 20 + 10 + 'px';
+      heart.style.animationDuration = Math.random() * 3 + 2 + 's';
+      hearts.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 5000);
+    }
+
+    setInterval(crearCorazones, 500);
+  </script>
+</body>
+</html>
